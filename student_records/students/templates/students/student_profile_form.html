@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Profile{% else %}Create Profile{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit Your Profile{% else %}Complete Your Profile{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Course List{% endblock %}
+
+{% block content %}
+<h1>Course List</h1>
+<a href="{% url 'course_create' %}" class="btn">Add New Course</a>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Credits</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.name }}</td>
+            <td>{{ course.code }}</td>
+            <td>{{ course.credits }}</td>
+            <td>{{ course.description }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

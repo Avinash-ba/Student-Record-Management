@@ -1,0 +1,20 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Welcome to Student Record Management System</h1>
+<p>Manage student academic records securely.</p>
+{% if user.is_authenticated %}
+    <p>Hello, {{ user.first_name }}!</p>
+    {% if is_admin %}
+        <p>You have admin privileges.</p>
+    {% elif is_teacher %}
+        <p>You have teacher privileges.</p>
+    {% else %}
+        <p>You are a student.</p>
+    {% endif %}
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> to access the system.</p>
+{% endif %}
+{% endblock %}

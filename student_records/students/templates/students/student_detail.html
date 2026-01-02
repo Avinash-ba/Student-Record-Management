@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student Detail{% endblock %}
+
+{% block content %}
+<h1>{{ student.user.first_name }} {{ student.user.last_name }}</h1>
+<p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+<p><strong>Email:</strong> {{ student.user.email }}</p>
+<p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+<p><strong>Address:</strong> {{ student.address }}</p>
+<p><strong>Phone:</strong> {{ student.phone_number }}</p>
+<p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+
+<h2>Enrollments</h2>
+<ul>
+    {% for enrollment in enrollments %}
+    <li>{{ enrollment.course.name }} - Grade: {{ enrollment.grade|default:"Not graded" }}</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'enrollment_create' %}" class="btn">Enroll in Course</a>
+
+{% if is_admin %}
+    <a href="{% url 'student_update' student.pk %}" class="btn">Edit</a>
+    <a href="{% url 'student_delete' student.pk %}" class="btn">Delete</a>
+{% endif %}
+<a href="{% url 'student_list' %}" class="btn">Back to List</a>
+{% endblock %}

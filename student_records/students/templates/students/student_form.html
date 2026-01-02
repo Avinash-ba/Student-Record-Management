@@ -1,0 +1,13 @@
+{% extends 'students/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Student{% else %}Add Student{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit Student{% else %}Add New Student{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+</form>
+<a href="{% url 'student_list' %}" class="btn">Cancel</a>
+{% endblock %}
